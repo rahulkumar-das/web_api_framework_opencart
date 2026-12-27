@@ -1,0 +1,18 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+
+# Reports
+/reports/
+/allure-results/
+/allure-report/
+
+# Login details: only the example file is committed
+/config/.env*
+!/config/.env.example
