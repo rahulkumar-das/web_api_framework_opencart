@@ -17,12 +17,15 @@ A Playwright + TypeScript test framework for the [OpenCart demo site](https://na
 9. [When the element is not there](#9-when-the-element-is-not-there)
 10. [Assertions](#10-assertions)
 11. [Grouping: describe and tags](#11-grouping-describe-and-tags)
-12. [localStorage vs storageState](#12-localstorage-vs-storagestate)
-13. [TypeScript collections](#13-typescript-collections)
-14. [Objects, references and scope](#14-objects-references-and-scope)
-15. [JSON vs JavaScript object](#15-json-vs-javascript-object)
-16. [Project files](#16-project-files)
-17. [Errors I hit and how I fixed them](#17-errors-i-hit-and-how-i-fixed-them)
+12. [Parallel tests and workers](#12-parallel-tests-and-workers)
+13. [Reports](#13-reports)
+14. [localStorage vs storageState](#14-localstorage-vs-storagestate)
+15. [TypeScript collections](#15-typescript-collections)
+16. [Objects, references and scope](#16-objects-references-and-scope)
+17. [JSON vs JavaScript object](#17-json-vs-javascript-object)
+18. [Project files](#18-project-files)
+19. [Git basics](#19-git-basics)
+20. [Errors I hit and how I fixed them](#20-errors-i-hit-and-how-i-fixed-them)
 
 ---
 
@@ -37,14 +40,23 @@ npx playwright test                          # runs on qa by default
 
 The real `config/.env.*` files are not in Git because they hold login details.
 
-| Command | What it does |
+| Shortcut | What it does |
+|---|---|
+| `npm test` | Run all tests |
+| `npm run test:headed` | Run with the browser visible |
+| `npm run test:chrome` | Run the `chromium` project (Playwright's Chromium, not Google Chrome) |
+| `npm run codegen` | Record actions on the register page and generate code |
+| `npm run allure:report` | Build and open the Allure report (needs Java) |
+| `npm run allure:clean` | Delete old Allure results and reports |
+
+`npm run test:firefox` needs the `firefox` project in `playwright.config.ts`, which is commented out for now.
+
+| Full command | What it does |
 |---|---|
 | `npx playwright test tests/web/searchpage.spec.ts` | Run one file |
 | `npx playwright test -g "search results"` | Run tests whose name matches |
 | `npx playwright test --list` | List tests without running them |
-| `npx playwright show-report reports/html-report` | Open the HTML report |
-| `npx allure generate allure-results --clean -o allure-report` | Build the Allure report (needs Java) |
-| `npx allure open allure-report` | Open the Allure report |
+| `npm test -- --grep "product header"` | Pass options through a shortcut: they go after `--` |
 
 **Choosing the environment** depends on the terminal:
 
@@ -69,6 +81,8 @@ src/
   utils/             helpers that read the test data
 tests/web/           spec files (assertions live here)
 playwright.config.ts
+reporting-labs.config.ts      reportingLabs report settings
+reporting-labs.history.json   past runs, used for its trend chart
 ```
 
 | Spec file | What it covers |
@@ -332,7 +346,78 @@ npx playwright test --grep-invert "@slow"                    # exclude a tag
 
 ---
 
-## 12. localStorage vs storageState
+## 12. Parallel tests and workers
+
+A **worker** is a separate process with its own browser. It runs one test at a time, so 6 workers means up to 6 tests at once.
+
+| Setting | What it does |
+|---|---|
+| `fullyParallel: true` | Tests in the **same file** can also run in parallel. Without it, only different files do |
+| `workers` | The maximum number of tests running at once |
+
+```bash
+npx playwright test --workers=8      # change it for one run
+npx playwright test --workers=1      # one at a time, useful for debugging
+```
+
+**Default:** half the logical CPU cores, so 12 cores gives 6 workers. This config uses 1 worker on CI.
+
+**Why not one worker per core?**
+- Each worker is Node.js plus a whole browser, and the browser has several processes of its own.
+- The operating system, editor and other apps need some CPU and memory too.
+- Logical cores are not all full cores: one physical core can count as two.
+
+Half is a safe default, not a rule. Time a run with 6 and 8 workers, and keep the higher number only if it is clearly faster and no test becomes flaky.
+
+> **Interview line:** "By default Playwright uses half the logical CPU cores, because each worker runs its own browser. I adjust it based on run time and stability."
+
+---
+
+## 13. Reports
+
+| Report | Where | How to open it |
+|---|---|---|
+| List | Terminal | Shown during the run |
+| Playwright HTML | `reports/html-report` | `npx playwright show-report reports/html-report` |
+| reportingLabs | `reporting-labs/index.html` and `report.pdf` | Open the file. By default it opens by itself when a test fails |
+| Allure | `allure-results`, then `allure-report` | `npm run allure:report` |
+
+### Allure
+
+Allure works in two steps: the tests write raw results, then a command builds the report. Old results stay in `allure-results` and get mixed into the next report, so clean first:
+
+```bash
+npm run allure:clean
+npm test
+npm run allure:report
+```
+
+Add details to a test (used in [loginpagefix.spec.ts](tests/web/loginpagefix.spec.ts)):
+
+```ts
+import * as allure from 'allure-js-commons';
+
+await allure.severity('critical');
+await allure.feature('Authentication');
+await allure.story('Valid Login');
+```
+
+### reportingLabs
+
+Settings are in [reporting-labs.config.ts](reporting-labs.config.ts). Use `meta()` to say who owns a test and how important it is (not used in the tests yet):
+
+```ts
+import { meta } from 'reporting-labs';
+
+meta({ priority: 'P0', owner: 'name', feature: 'login' });   // inside the test
+```
+
+- Run the tests at least twice to see trends and flaky tests.
+- Listing tests with `--list` also runs the reporters and can overwrite the last report. Add `--reporter=line` to avoid that.
+
+---
+
+## 14. localStorage vs storageState
 
 - **`localStorage`** is a place **in the browser** where a website keeps key-value data.
 - **`storageState`** is **Playwright's copy** of the browser's cookies and `localStorage`, saved so other tests can start logged in.
@@ -361,7 +446,7 @@ test.use({ storageState: 'playwright/.auth/user.json' });
 
 ---
 
-## 13. TypeScript collections
+## 15. TypeScript collections
 
 | Java | TypeScript | Keeps order? |
 |---|---|---|
@@ -384,7 +469,7 @@ for (const [key, value] of map) { console.log(key, value); }
 
 ---
 
-## 14. Objects, references and scope
+## 16. Objects, references and scope
 
 ```ts
 let loginPage: LoginPage;             // variable declared, undefined for now
@@ -397,7 +482,7 @@ loginPage = new LoginPage(page);      // object created in the heap, reference s
 
 ---
 
-## 15. JSON vs JavaScript object
+## 17. JSON vs JavaScript object
 
 JSON is **text** for storing or sending data. A JavaScript object is a **value in memory**.
 
@@ -419,7 +504,7 @@ text;                                              // '{"username":"test"}'
 
 ---
 
-## 16. Project files
+## 18. Project files
 
 | File | Purpose |
 |---|---|
@@ -432,7 +517,25 @@ text;                                              // '{"username":"test"}'
 
 ---
 
-## 17. Errors I hit and how I fixed them
+## 19. Git basics
+
+```bash
+git status                           # what changed
+git add .                            # stage everything that is not ignored
+git commit -m "what I changed"       # save it locally
+git push                             # send it to GitHub
+```
+
+- **Commit** saves on your PC. **Push** uploads it to GitHub.
+- **`.gitignore`** lists what Git should skip. Here that is `node_modules`, the generated reports and the `.env` files with login details.
+- It does not affect files that are already committed. To stop tracking one: `git rm --cached <file>`.
+- Create the GitHub repository **empty** (no README) when you already have a project, or the first push is rejected.
+- A **pull request** proposes merging one branch into another. **Merged** means the changes went in, **closed** means they did not.
+- HTTPS links use your saved GitHub login. SSH links (`git@github.com:...`) need an SSH key set up first.
+
+---
+
+## 20. Errors I hit and how I fixed them
 
 | Error | Cause | Fix |
 |---|---|---|
@@ -444,3 +547,5 @@ text;                                              // '{"username":"test"}'
 | `ENOENT: no such file or directory` | Typo in the file path | Check the path passed to the helper |
 | `strict mode violation` on `waitFor()` | The locator matched 4 images | `.first().waitFor()` |
 | `Unsupported token ";"` in a CSS selector | Typo in the selector | `ul.list-unstyled:nth-of-type(1)` |
+| `'rm' is not recognized` in an npm script | npm uses Command Prompt on Windows, which has no `rm` | Use the `rimraf` package |
+| `Permission denied (publickey)` on push | SSH link, but no SSH key on this PC | Use the HTTPS link |
