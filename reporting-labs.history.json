@@ -1,0 +1,846 @@
+[
+ {
+  "time": 1798404519093,
+  "duration": 26309.681,
+  "passed": 33,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 6,
+  "total": 39,
+  "tests": {
+   "chromium::tests/web/homepage.spec.ts::home page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepage.spec.ts::logout link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepage.spec.ts::home page headers exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page title test": [
+    "p",
+    4346
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::logout link exist test": [
+    "p",
+    4221
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page headers exist test": [
+    "p",
+    3907
+   ],
+   "chromium::tests/web/loginpage.spec.ts::login page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::forgotten pwd link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::user is able to login with valid credentials test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login page title test": [
+    "p",
+    3170
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::forgotten pwd link exist test": [
+    "p",
+    3582
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::user is able to login with valid credentials test": [
+    "p",
+    3947
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - invalid@open.com - wrong123": [
+    "p",
+    2835
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data -  - pw1234": [
+    "p",
+    2950
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - pwopen@open.com - ": [
+    "p",
+    3753
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - invalid@open.com - wrong123": [
+    "p",
+    2429
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data -  - pw1234": [
+    "p",
+    2246
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - pwapril@pw.com - ": [
+    "p",
+    2894
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - invalid@open.com - wrong123": [
+    "p",
+    3021
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data -  - pw1234": [
+    "p",
+    3014
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - pwopen@open.com - ": [
+    "p",
+    2542
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with fixture data": [
+    "p",
+    4325
+   ],
+   "chromium::tests/web/productpage.spec.ts::product header test": [
+    "p",
+    5178
+   ],
+   "chromium::tests/web/productpage.spec.ts::product images count test": [
+    "p",
+    4777
+   ],
+   "chromium::tests/web/productpage.spec.ts::product information./data count test": [
+    "p",
+    5502
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Pro": [
+    "p",
+    4258
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Air": [
+    "p",
+    4596
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - imac - iMac": [
+    "p",
+    4044
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung SyncMaster 941BW": [
+    "p",
+    3588
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung Galaxy Tab 10.1": [
+    "p",
+    3251
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - canon - Canon EOS 5D": [
+    "p",
+    3535
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - airtel - null": [
+    "p",
+    3245
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Pro": [
+    "p",
+    4615
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Air": [
+    "p",
+    4200
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - imac - iMac": [
+    "p",
+    5229
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung SyncMaster 941BW": [
+    "p",
+    5001
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung Galaxy Tab 10.1": [
+    "p",
+    4676
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - canon - Canon EOS 5D": [
+    "p",
+    4888
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - airtel - null": [
+    "p",
+    3353
+   ]
+  }
+ },
+ {
+  "time": 1798404591993,
+  "duration": 145.20800000000003,
+  "passed": 0,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 39,
+  "total": 39,
+  "tests": {
+   "chromium::tests/web/homepage.spec.ts::home page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepage.spec.ts::logout link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepage.spec.ts::home page headers exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::logout link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page headers exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::login page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::forgotten pwd link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::user is able to login with valid credentials test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::forgotten pwd link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::user is able to login with valid credentials test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - pwopen@open.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - pwapril@pw.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - pwopen@open.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with fixture data": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/productpage.spec.ts::product header test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/productpage.spec.ts::product images count test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/productpage.spec.ts::product information./data count test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Pro": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Air": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - imac - iMac": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung SyncMaster 941BW": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung Galaxy Tab 10.1": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - canon - Canon EOS 5D": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - airtel - null": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Pro": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Air": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - imac - iMac": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung SyncMaster 941BW": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung Galaxy Tab 10.1": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - canon - Canon EOS 5D": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - airtel - null": [
+    "s",
+    0
+   ]
+  }
+ },
+ {
+  "time": 1798404598173,
+  "duration": 143.73799999999994,
+  "passed": 0,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 39,
+  "total": 39,
+  "tests": {
+   "chromium::tests/web/homepage.spec.ts::home page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepage.spec.ts::logout link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepage.spec.ts::home page headers exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::logout link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page headers exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::login page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::forgotten pwd link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::user is able to login with valid credentials test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::forgotten pwd link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::user is able to login with valid credentials test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - pwopen@open.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - pwapril@pw.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - pwopen@open.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with fixture data": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/productpage.spec.ts::product header test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/productpage.spec.ts::product images count test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/productpage.spec.ts::product information./data count test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Pro": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Air": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - imac - iMac": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung SyncMaster 941BW": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung Galaxy Tab 10.1": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - canon - Canon EOS 5D": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - airtel - null": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Pro": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Air": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - imac - iMac": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung SyncMaster 941BW": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung Galaxy Tab 10.1": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - canon - Canon EOS 5D": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - airtel - null": [
+    "s",
+    0
+   ]
+  }
+ },
+ {
+  "time": 1798404601679,
+  "duration": 78.221,
+  "passed": 0,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 3,
+  "total": 3,
+  "tests": {
+   "chromium::tests/web/homepagefix.spec.ts::home page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::logout link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page headers exist test": [
+    "s",
+    0
+   ]
+  }
+ },
+ {
+  "time": 1798404606102,
+  "duration": 47.027000000000044,
+  "passed": 0,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 3,
+  "total": 3,
+  "tests": {
+   "chromium::tests/web/productpage.spec.ts::product header test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/productpage.spec.ts::product images count test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/productpage.spec.ts::product information./data count test": [
+    "s",
+    0
+   ]
+  }
+ },
+ {
+  "time": 1798404609743,
+  "duration": 175.39600000000007,
+  "passed": 0,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 13,
+  "total": 13,
+  "tests": {
+   "chromium::tests/web/loginpagefix.spec.ts::login page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::forgotten pwd link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::user is able to login with valid credentials test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - pwopen@open.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - pwapril@pw.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - invalid@open.com - wrong123": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data -  - pw1234": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - pwopen@open.com - ": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with fixture data": [
+    "s",
+    0
+   ]
+  }
+ },
+ {
+  "time": 1798404613348,
+  "duration": 52.33600000000001,
+  "passed": 0,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 14,
+  "total": 14,
+  "tests": {
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Pro": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Air": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - imac - iMac": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung SyncMaster 941BW": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung Galaxy Tab 10.1": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - canon - Canon EOS 5D": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - airtel - null": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Pro": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Air": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - imac - iMac": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung SyncMaster 941BW": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung Galaxy Tab 10.1": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - canon - Canon EOS 5D": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - airtel - null": [
+    "s",
+    0
+   ]
+  }
+ },
+ {
+  "time": 1798404829865,
+  "duration": 27805.303,
+  "passed": 33,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 6,
+  "total": 39,
+  "tests": {
+   "chromium::tests/web/homepage.spec.ts::home page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepage.spec.ts::logout link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepage.spec.ts::home page headers exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page title test": [
+    "p",
+    5414
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::logout link exist test": [
+    "p",
+    5417
+   ],
+   "chromium::tests/web/homepagefix.spec.ts::home page headers exist test": [
+    "p",
+    6312
+   ],
+   "chromium::tests/web/loginpage.spec.ts::login page title test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::forgotten pwd link exist test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpage.spec.ts::user is able to login with valid credentials test": [
+    "s",
+    0
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login page title test": [
+    "p",
+    3866
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::forgotten pwd link exist test": [
+    "p",
+    4582
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::user is able to login with valid credentials test": [
+    "p",
+    6403
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - invalid@open.com - wrong123": [
+    "p",
+    2581
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data -  - pw1234": [
+    "p",
+    2454
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid user credentials with CSV data - pwopen@open.com - ": [
+    "p",
+    2543
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - invalid@open.com - wrong123": [
+    "p",
+    3159
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data -  - pw1234": [
+    "p",
+    2646
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with Excel Data - pwapril@pw.com - ": [
+    "p",
+    3331
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - invalid@open.com - wrong123": [
+    "p",
+    3442
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data -  - pw1234": [
+    "p",
+    3804
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with JSON Data - pwopen@open.com - ": [
+    "p",
+    3512
+   ],
+   "chromium::tests/web/loginpagefix.spec.ts::login to app with invalid credentials with fixture data": [
+    "p",
+    4591
+   ],
+   "chromium::tests/web/productpage.spec.ts::product header test": [
+    "p",
+    6322
+   ],
+   "chromium::tests/web/productpage.spec.ts::product images count test": [
+    "p",
+    5516
+   ],
+   "chromium::tests/web/productpage.spec.ts::product information./data count test": [
+    "p",
+    5372
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Pro": [
+    "p",
+    4393
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - macbook - MacBook Air": [
+    "p",
+    3924
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - imac - iMac": [
+    "p",
+    3960
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung SyncMaster 941BW": [
+    "p",
+    3702
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - samsung - Samsung Galaxy Tab 10.1": [
+    "p",
+    3722
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - canon - Canon EOS 5D": [
+    "p",
+    3887
+   ],
+   "chromium::tests/web/searchpage.spec.ts::search results count test - airtel - null": [
+    "p",
+    3979
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Pro": [
+    "p",
+    4838
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - macbook - MacBook Air": [
+    "p",
+    4339
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - imac - iMac": [
+    "p",
+    4134
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung SyncMaster 941BW": [
+    "p",
+    3958
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - samsung - Samsung Galaxy Tab 10.1": [
+    "p",
+    3810
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - canon - Canon EOS 5D": [
+    "p",
+    3563
+   ],
+   "chromium::tests/web/searchpage.spec.ts::user is able to land on the product page test - airtel - null": [
+    "p",
+    2911
+   ]
+  }
+ }
+]

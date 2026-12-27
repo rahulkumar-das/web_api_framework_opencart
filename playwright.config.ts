@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 import dotenv from 'dotenv';
+import reportingLabs from './reporting-labs.config';
 
 //npm install dotenv
 //ENV=qa npx playwright test
@@ -38,6 +39,7 @@ export default defineConfig({
       ["list"], //list report in terminal
 
       ["html", { outputFolder: "reports/html-report", open: "never" }], //html report in reports/html-report
+      ['reporting-labs', reportingLabs], //reportingLabs by NaveenAutomation
 
       ["allure-playwright", { //allure-reports in allure-results folder
 
