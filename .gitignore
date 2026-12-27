@@ -16,3 +16,6 @@ node_modules/
 # Login details: only the example file is committed
 /config/.env*
 !/config/.env.example
+
+.vscode
+/reporting-labs/
