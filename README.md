@@ -128,7 +128,21 @@ export class HomePage extends BasePage {
 
 ## 4. Fixtures
 
-A fixture creates something a test needs, hands it over, and can clean up afterwards. See [pagefixtures.ts](src/fixtures/pagefixtures.ts).
+A fixture creates something a test needs, hands it over, and can clean up afterwards.
+
+### Built-in fixtures
+
+| Testing | Fixture | What it gives you |
+|---|---|---|
+| Web | `browser` | The browser, shared by the tests in a worker |
+| Web | `context` | A clean browser session for each test, like a new incognito window |
+| Web | `page` | A tab inside that context |
+| API | `request` | Sends HTTP requests (GET, POST, PUT, DELETE) without opening a browser |
+
+- `request` has its own cookies. `page.request` shares cookies with the page, so it can use the page's login.
+- `request` also uses `baseURL` from the config.
+
+### Custom fixtures: [pagefixtures.ts](src/fixtures/pagefixtures.ts)
 
 ```ts
 export const test = baseTest.extend<pageFixtures>({
