@@ -65,13 +65,20 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+     {
+      name: 'api',
+      testDir: './tests/api',
+    },
+
     {
       name: 'chromium',
+      testDir: './tests/web',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testDir: './tests/web',
       use: { ...devices['Desktop Firefox'] },
     },
 
