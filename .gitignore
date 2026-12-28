@@ -12,6 +12,7 @@ node_modules/
 /reports/
 /allure-results/
 /allure-report/
+reporting-labs.history.json
 
 # Login details: only the example file is committed
 /config/.env*
