@@ -11,9 +11,10 @@ export class ApiHelper {
     }
 
     //GET
-    async get(endPoint: string, headers?: Record<string, string>) {
+    async get(endPoint: string, headers?: Record<string, string>, queryParams?: Record<string, string>) {
        let response = await this.request.get(`${this.baseURL}${endPoint}`, {
-            headers: headers
+            headers: headers,
+            params: queryParams
         });
 
         return {

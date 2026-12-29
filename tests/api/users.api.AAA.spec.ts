@@ -23,6 +23,20 @@ async function createUser(apiHelper: any){
 
 }
 
+test('get a user with query params test', async({apiHelper}) =>{
+
+    //building queryParams Record<string, string>
+   let userQueryParams = {
+    name: 'Rahul',
+    status: 'active'
+   }
+
+   //2.get the user
+   let response = await apiHelper.get(`/public/v2/users/`, AUTH_HEADER, userQueryParams); //use the above user id here and fetch it
+   expect(response.status).toBe(200);
+   console.log(response.body);
+})
+
 //Test case 1: Get a user + assertion
 //POST -- userid ---> GET /userid -- verify
 //AAA

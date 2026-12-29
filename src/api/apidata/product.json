@@ -1,0 +1,84 @@
+{
+    "productName": "iPhone 17 Pro Max",
+    "description": "Apple flagship smartphone with advanced camera and performance features",
+    "category": {
+        "categoryId": 101,
+        "categoryName": "Electronics",
+        "subCategory": {
+            "subCategoryId": 201,
+            "subCategoryName": "Mobile Phones"
+        }
+    },
+    "brand": {
+        "brandName": "Apple",
+        "manufacturer": "Apple Inc.",
+        "countryOfOrigin": "USA"
+    },
+    "pricing": {
+        "currency": "USD",
+        "basePrice": 1499.99,
+        "discount": {
+            "percentage": 10,
+            "couponCode": "NEWPRODUCT10"
+        },
+        "tax": {
+            "percentage": 8,
+            "inclusive": false
+        }
+    },
+    "specifications": {
+        "color": "Deep Blue",
+        "storage": {
+            "ram": "12GB",
+            "internal": "512GB"
+        },
+        "display": {
+            "size": 6.9,
+            "resolution": "2868x1320",
+            "type": "OLED"
+        },
+        "features": [
+            "5G",
+            "Face ID",
+            "Wireless Charging",
+            "Water Resistant"
+        ]
+    },
+    "inventory": {
+        "quantity": 100,
+        "availability": true,
+        "warehouse": {
+            "warehouseId": "WH-101",
+            "location": {
+                "city": "Bengaluru",
+                "state": "Karnataka",
+                "country": "India"
+            }
+        }
+    },
+    "images": [
+        {
+            "imageType": "FRONT",
+            "imageUrl": "https://example.com/images/product-front.jpg"
+        },
+        {
+            "imageType": "BACK",
+            "imageUrl": "https://example.com/images/product-back.jpg"
+        }
+    ],
+    "seller": {
+        "sellerId": "SELLER-1001",
+        "sellerName": "Tech Store",
+        "contact": {
+            "email": "seller@example.com",
+            "phone": "+919876543210"
+        }
+    },
+    "tags": [
+        "Smartphone",
+        "Apple",
+        "Premium",
+        "5G"
+    ],
+    "isActive": true
+}
