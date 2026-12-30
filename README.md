@@ -1,6 +1,6 @@
 # OpenCart Playwright Framework: Notes
 
-A Playwright + TypeScript test framework for the [OpenCart demo site](https://naveenautomationlabs.com/opencart/), built with the Page Object Model, custom fixtures and data-driven tests. The first two sections explain the project. The rest are my revision notes: **what it is**, **the code to remember**, and an **interview line**.
+A Playwright + TypeScript test framework for the [OpenCart demo site](https://naveenautomationlabs.com/opencart/), built with the Page Object Model, custom fixtures, data-driven tests and API tests. The first two sections explain the project. The rest are my revision notes: **what it is**, **the code to remember**, and an **interview line**.
 
 ---
 
@@ -20,12 +20,16 @@ A Playwright + TypeScript test framework for the [OpenCart demo site](https://na
 12. [Parallel tests and workers](#12-parallel-tests-and-workers)
 13. [Reports](#13-reports)
 14. [localStorage vs storageState](#14-localstorage-vs-storagestate)
-15. [TypeScript collections](#15-typescript-collections)
-16. [Objects, references and scope](#16-objects-references-and-scope)
-17. [JSON vs JavaScript object](#17-json-vs-javascript-object)
-18. [Project files](#18-project-files)
-19. [Git basics](#19-git-basics)
-20. [Errors I hit and how I fixed them](#20-errors-i-hit-and-how-i-fixed-them)
+15. [API testing](#15-api-testing)
+16. [Schema validation with ajv](#16-schema-validation-with-ajv)
+17. [Network interception and mocking](#17-network-interception-and-mocking)
+18. [TypeScript collections](#18-typescript-collections)
+19. [Objects, references and scope](#19-objects-references-and-scope)
+20. [JSON vs JavaScript object](#20-json-vs-javascript-object)
+21. [Project files](#21-project-files)
+22. [Git basics](#22-git-basics)
+23. [Errors I hit and how I fixed them](#23-errors-i-hit-and-how-i-fixed-them)
+24. [Still to learn](#24-still-to-learn)
 
 ---
 
@@ -40,22 +44,30 @@ npx playwright test                          # runs on qa by default
 
 The real `config/.env.*` files are not in Git because they hold login details.
 
+| Variable | Used for |
+|---|---|
+| `BASE_URL` | The website, for web tests |
+| `APP_USERNAME`, `APP_PASSWORD` | Website login |
+| `API_BASE_URL`, `API_TOKEN` | The users API and its Bearer token |
+| `HTTP_BIN_BASE_URL` | The echo API used for the large JSON payload test |
+
 | Shortcut | What it does |
 |---|---|
 | `npm test` | Run all tests |
 | `npm run test:headed` | Run with the browser visible |
 | `npm run test:chrome` | Run the `chromium` project (Playwright's Chromium, not Google Chrome) |
+| `npm run test:firefox` | Run the `firefox` project |
 | `npm run codegen` | Record actions on the register page and generate code |
 | `npm run allure:report` | Build and open the Allure report (needs Java) |
 | `npm run allure:clean` | Delete old Allure results and reports |
 
-`npm run test:firefox` needs the `firefox` project in `playwright.config.ts`, which is commented out for now.
-
 | Full command | What it does |
 |---|---|
 | `npx playwright test tests/web/searchpage.spec.ts` | Run one file |
+| `npx playwright test --project=api` | Run only the `api` project |
 | `npx playwright test -g "search results"` | Run tests whose name matches |
 | `npx playwright test --list` | List tests without running them |
+| `npx playwright --version` | Show the installed Playwright version |
 | `npm test -- --grep "product header"` | Pass options through a shortcut: they go after `--` |
 
 **Choosing the environment** depends on the terminal:
@@ -75,26 +87,37 @@ The real `config/.env.*` files are not in Git because they hold login details.
 ```
 config/              one .env file per environment
 src/
-  fixtures/          pagefixtures.ts: creates page objects for the tests
+  api/               ApiHelper.ts (GET, POST, PUT, DELETE) and apidata/ with JSON payloads
+  fixtures/          pagefixtures.ts (page objects) and apifixtures.ts (API helpers)
   pages/             one class per page (locators + actions)
   testdata/          CSV, Excel and JSON test data
   utils/             helpers that read the test data
-tests/web/           spec files (assertions live here)
+tests/api/           API spec files
+tests/web/           web spec files
 playwright.config.ts
 reporting-labs.config.ts      reportingLabs report settings
 reporting-labs.history.json   past runs, used for its trend chart
 ```
 
-| Spec file | What it covers |
+| Web spec | What it covers |
 |---|---|
 | [loginpagefix.spec.ts](tests/web/loginpagefix.spec.ts) | Login, plus invalid logins from CSV, Excel and JSON |
 | [homepagefix.spec.ts](tests/web/homepagefix.spec.ts) | Title, logout link and headings after login |
 | [searchpage.spec.ts](tests/web/searchpage.spec.ts) | Result count and opening a product, driven by CSV |
 | [productpage.spec.ts](tests/web/productpage.spec.ts) | Product heading, images, details and price |
 
+| API spec | What it covers |
+|---|---|
+| [users.api.practice.spec.ts](tests/api/users.api.practice.spec.ts) | First version, using the `request` fixture directly |
+| [users.api.group.spec.ts](tests/api/users.api.group.spec.ts) | GET, POST, PUT, DELETE in order with `describe.serial` |
+| [users.api.AAA.spec.ts](tests/api/users.api.AAA.spec.ts) | Independent tests: each one creates its own user |
+| [users.post.api.json.spec.ts](tests/api/users.post.api.json.spec.ts) | POST with the payload read from a JSON file |
+| [users.api.schema.spec.ts](tests/api/users.api.schema.spec.ts) | Response schema validation with ajv |
+| [intercept.mocking.spec.ts](tests/api/intercept.mocking.spec.ts) | Logging the network calls a page makes |
+
 `loginpage.spec.ts` and `homepage.spec.ts` are the older versions without fixtures. Their tests are skipped and kept for comparison.
 
-`RegisterPage.ts`, `DBHelper.ts` and `createuserapi.spec.ts` are empty placeholders for now.
+`RegisterPage.ts` and `DBHelper.ts` are empty for now. `spotify.oauth2.api.spec.ts` has no test yet, because the Spotify API needs a premium account.
 
 ---
 
@@ -166,6 +189,27 @@ test('logout link', async ({ homePage }) => {
 - `use` is the **second parameter**, so it is not inside the curly braces. The braces pick fixtures out of the first parameter.
 - Fixtures are **lazy**: only the ones a test asks for are created.
 - Within one test, all page objects share the same `page`, so a login done by `loginPage` is seen by `homePage`.
+
+### Browser, context and page
+
+```
+Browser (Chromium)
+ ├── Context 1 (test A, logged in)      own cookies and localStorage
+ │     ├── Page (tab 1)
+ │     └── Page (tab 2)                 shares the login with tab 1
+ └── Context 2 (test B, not logged in)
+```
+
+Each test gets a **new context**, so tests don't share logins and can run in parallel. To test two users at once, create two contexts: two tabs would share one login.
+
+### Fixture scope
+
+| Scope | Created | Example |
+|---|---|---|
+| Test (default) | For each test | `loginPage`, `apiHelper` |
+| `{ scope: 'worker' }` | Once per worker | A login or token shared by many tests |
+
+**Fixtures vs hooks:** a fixture can be reused in any file, runs only when a test asks for it, and keeps setup and cleanup together. A `beforeEach` runs for every test in its file or group.
 
 > **Interview line:** "I extend the base test with my page objects as fixtures, so tests just ask for the pages they need and never call `new`."
 
@@ -247,6 +291,24 @@ await this.headers.click();              // more than one match: strict mode vio
 - `listitem` is the ARIA role of an `<li>`. Filter it by text, not name:
   `page.getByRole('listitem').filter({ hasText: 'Laptops' })`
 
+### Narrowing down with `filter()`
+
+`filter()` is the method. `hasText` and `has` are the conditions you give it.
+
+```ts
+let cards = page.locator('.product-thumb');
+
+cards.filter({ hasText: 'MacBook Pro' });              // cards that contain this text
+cards.filter({ has: page.locator('.sale-badge') });    // cards that contain this element
+
+await cards.filter({ hasText: 'MacBook Pro' })
+    .getByRole('button', { name: 'Add to Cart' }).click();   // the button inside that card
+```
+
+- `hasText` matches **part** of the text and ignores case. For an exact match, use `has` with an `exact: true` locator.
+- The opposites are `hasNotText` and `hasNot`.
+- This is not the array `filter()`, which works on data, not on elements.
+
 ### Reading text
 
 | Method | Returns |
@@ -290,6 +352,29 @@ await locator.waitFor({ state: 'visible', timeout: 5000 });
 | `load` (default) | Images, stylesheets and other resources have loaded |
 | `networkidle` | No network activity for 500 ms (discouraged for tests) |
 
+### Auto-waiting
+
+Before a `click()`, Playwright checks that the element is **visible**, **stable** (not moving), **enabled** and **not covered** by something else. That is why explicit waits are rarely needed.
+
+### `waitForSelector()` vs `toBeVisible()`
+
+| | What it does |
+|---|---|
+| `page.waitForSelector('.alert')` | Only waits. Older style, now discouraged |
+| `await expect(locator).toBeVisible()` | Waits **and** checks. Use this in tests |
+| `await locator.waitFor()` | Only waits. Use this when there is nothing to check |
+
+### Timeouts
+
+```ts
+timeout: 60_000,               // each test (default 30 seconds). Top level of the config, not inside use
+expect: { timeout: 10_000 },   // each retrying expect (default 5 seconds)
+globalTimeout: 600_000,        // the whole run (no limit by default)
+```
+
+- `timeout` is for **each test**, not for the whole `describe`. `beforeEach` and fixture setup count towards it.
+- For one test: `test.setTimeout(90_000)`, or `test.slow()` for three times the normal timeout.
+
 > **Interview line:** "Playwright waits automatically for actions and `expect`, so I only add `waitFor` before methods that don't wait, like `count()`."
 
 ---
@@ -323,6 +408,15 @@ await expect(locator).toHaveText('MacBook Pro');   // retries until it passes or
 await expect(locator).toBeVisible();
 ```
 
+### A common cause of flaky tests
+
+```ts
+expect(await locator.isVisible()).toBe(true);   // checks once, right now
+await expect(locator).toBeVisible();            // keeps checking for up to 5 seconds
+```
+
+> The specs here still use the first style (`expect(await ...)`). See [Still to learn](#24-still-to-learn).
+
 > **Interview line:** "Assertions on a locator retry automatically. Assertions on a plain value check once, so I prefer locator assertions for anything on the page."
 
 ---
@@ -341,6 +435,23 @@ test.describe('Login page', () => {          // this callback cannot be async
 ```
 
 `describe.only` runs just that group, `describe.skip` skips it, and `describe.serial` runs its tests in order and skips the rest after a failure.
+
+### When tests depend on each other
+
+With `fullyParallel: true`, tests in one file can run in different workers, and **each worker has its own copy of the variables**. If POST saves `userId` and PUT needs it, PUT may see `undefined`. Two ways to solve it:
+
+| Way | How | Used in |
+|---|---|---|
+| Run in order | `test.describe.serial(...)` | [users.api.group.spec.ts](tests/api/users.api.group.spec.ts) |
+| Independent tests (better) | Each test creates its own data | [users.api.AAA.spec.ts](tests/api/users.api.AAA.spec.ts) |
+
+### Running only some tests
+
+```bash
+npx playwright test tests/api/users.api.group.spec.ts --project=api --grep "POST|PUT"
+```
+
+`|` means "or". Keep the quotes, because `|` has its own meaning in the terminal. In code, `test.only(...)` does the same, but remove it before committing.
 
 ### Tags, like in Cucumber
 
@@ -368,6 +479,7 @@ A **worker** is a separate process with its own browser. It runs one test at a t
 |---|---|
 | `fullyParallel: true` | Tests in the **same file** can also run in parallel. Without it, only different files do |
 | `workers` | The maximum number of tests running at once |
+| `testDir` in each project | Which folder that project runs. Without it, every project runs every test |
 
 ```bash
 npx playwright test --workers=8      # change it for one run
@@ -382,6 +494,8 @@ npx playwright test --workers=1      # one at a time, useful for debugging
 - Logical cores are not all full cores: one physical core can count as two.
 
 Half is a safe default, not a rule. Time a run with 6 and 8 workers, and keep the higher number only if it is clearly faster and no test becomes flaky.
+
+**Workers vs sharding:** workers run tests in parallel on one machine. Sharding (`--shard=1/3`) splits the tests across several machines.
 
 > **Interview line:** "By default Playwright uses half the logical CPU cores, because each worker runs its own browser. I adjust it based on run time and stability."
 
@@ -454,13 +568,219 @@ test.use({ storageState: 'playwright/.auth/user.json' });
 - The saved state logs you in but does not open a page, so you still need `page.goto(...)`.
 - Never commit the file: it may let someone use that login.
 
+### Logging in once, not before every test
+
+| | Setup project | Worker fixture |
+|---|---|---|
+| Logins | Once per run | Once per worker |
+| Where | `playwright.config.ts`, with `dependencies: ['setup']` | The fixtures file, no config change |
+| Good for | One shared account | A different account for each worker |
+
+The worker fixture version:
+
+```ts
+type LoginState = Awaited<ReturnType<BrowserContext['storageState']>>;
+
+export const test = baseTest.extend<pageFixtures, { loginState: LoginState }>({
+
+    loginState: [async ({ browser }, use) => {                 // once per worker
+        let page = await browser.newPage({ baseURL: process.env.BASE_URL });
+        let loginPage = new LoginPage(page);
+        await loginPage.goToLoginPage();
+        await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
+        await expect(page).toHaveTitle('My Account');          // login finished
+        let state = await page.context().storageState();       // kept in memory, no file
+        await page.close();
+        await use(state);
+    }, { scope: 'worker' }],
+
+    storageState: async ({ loginState }, use) => {             // every test starts logged in
+        await use(loginState);
+    },
+});
+```
+
+Login page tests must start logged out:
+
+```ts
+test.use({ storageState: { cookies: [], origins: [] } });
+```
+
 > This framework does not use `storageState` yet. It logs in before each test.
 
-> **Interview line:** "I log in once, save the storageState, and reuse it, so the other tests skip the login screen."
+> **Interview line:** "I log in once, save the storageState, and reuse it, so the other tests skip the login screen. For login tests I reset the state."
 
 ---
 
-## 15. TypeScript collections
+## 15. API testing
+
+API tests use the `request` fixture, so no browser is needed.
+
+### What you can send
+
+```ts
+let response = await request.post(`${baseURL}/public/v2/users`, {
+    headers: { Authorization: `Bearer ${process.env.API_TOKEN}` },
+    data: { name: 'Rahul', status: 'active' }      // a JS object: Playwright sends it as JSON
+});
+
+response.status();         // 201
+await response.json();     // response body as a JS object
+```
+
+| Need | How |
+|---|---|
+| Headers | `headers: { ... }` |
+| JSON body | `data: { ... }` |
+| Form body | `form: { ... }` |
+| Query params (`?status=active`) | `params: { status: 'active' }` |
+| Path params (`/users/101`) | No option for this. Put it in the URL: `/users/${userId}` |
+
+### [ApiHelper.ts](src/api/ApiHelper.ts) and [apifixtures.ts](src/fixtures/apifixtures.ts)
+
+`ApiHelper` keeps the base URL and the four methods in one place. Each returns `{ status, body }`, except `delete`, which returns only `{ status }` because a 204 response has no body to read.
+
+```ts
+test('get a user test', async ({ apiHelper }) => {
+    let user = await createUser(apiHelper);                                          // Arrange
+    let response = await apiHelper.get(`/public/v2/users/${user.id}`, AUTH_HEADER);  // Act
+    expect(response.status).toBe(200);                                               // Assert
+    expect(response.body.id).toBe(user.id);
+});
+```
+
+- **AAA** means Arrange, Act, Assert. Each test creates its own user, so tests can run in parallel and in any order.
+- Using the result of one call in the next (POST gives the id, GET uses it) is called **API chaining**.
+- Putting `Date.now()` in the email gives a new email each time, because the API rejects duplicates.
+- `headers?` is optional: if it is not passed it is `undefined`, and Playwright ignores it. Optional parameters come after required ones.
+- One helper class can serve several APIs: `apiHelper` and `httpBinApiHelper` only differ in base URL.
+
+### Status codes and methods
+
+| Code | Meaning | | Code | Meaning |
+|---|---|---|---|---|
+| 200 | OK | | 401 | Not authenticated (missing or wrong token) |
+| 201 | Created | | 403 | Authenticated, but not allowed |
+| 204 | Done, no body (DELETE) | | 404 | Not found |
+| 400 | Bad request | | 422 | Data failed validation |
+
+- **PUT** replaces the whole record, **PATCH** changes part of it.
+- **Idempotent** means repeating the call leaves the same result. GET, PUT and DELETE are, POST is not.
+
+### OAuth 2.0 token
+
+The token comes back in the **response body**, not in cookies, so `storageState` does not save it. Get it once and reuse it:
+
+```ts
+let accessToken: string;
+
+test.beforeAll(async ({ request }) => {
+    let response = await request.post(tokenUrl, {
+        form: {                                         // form data, not JSON
+            grant_type: 'client_credentials',
+            client_id: process.env.CLIENT_ID!,
+            client_secret: process.env.CLIENT_SECRET!
+        }
+    });
+    accessToken = (await response.json()).access_token;
+});
+```
+
+Tokens expire, so create a new one for each run. An OAuth login done **in the browser** is different: `storageState` can save that one.
+
+> **Interview line:** "I have an ApiHelper class for the HTTP methods, passed to tests through a fixture. Each test creates its own data, so the API tests are independent and run in parallel."
+
+---
+
+## 16. Schema validation with ajv
+
+Checks the **structure and data types** of a response, not just a few values. ajv is a separate package: `npm install ajv`.
+
+```ts
+import Ajv from 'ajv';
+let ajv = new Ajv();
+
+let userSchema = {
+    type: 'object',
+    properties: {
+        id:     { type: 'integer' },
+        name:   { type: 'string' },
+        email:  { type: 'string' },
+        gender: { enum: ['male', 'female'] },
+        status: { enum: ['active', 'inactive'] }     // only these values
+    },
+    required: ['id', 'name', 'email', 'gender', 'status'],
+    additionalProperties: false                      // no unexpected fields
+};
+let userArraySchema = { type: 'array', items: userSchema };   // a list of users
+
+let validate = ajv.compile(userSchema);
+let isValid = validate(response.body);
+if (!isValid) console.log(validate.errors);          // what is wrong
+expect(isValid).toBeTruthy();
+```
+
+- Without `required`, a missing field still passes. Without `additionalProperties: false`, extra fields still pass.
+- `format: 'email'` needs one more package, `ajv-formats`, and `addFormats(ajv)`.
+- The schema can live in its own JSON file and be read with `JsonHelper.readJson()`, because `ajv.compile()` takes a JavaScript object.
+
+> **Interview line:** "I validate the response against a JSON schema with ajv, so a missing field or a changed data type fails the test even if I don't check that field."
+
+---
+
+## 17. Network interception and mocking
+
+`page.route()` catches a request **the page** is about to send. Then choose what happens to it:
+
+| Method | What it does |
+|---|---|
+| `route.continue()` | Let it go to the real server |
+| `route.fulfill({ ... })` | Reply with a fake response (mocking) |
+| `route.abort()` | Block it, for example images |
+
+**Log every call** (used in [intercept.mocking.spec.ts](tests/api/intercept.mocking.spec.ts)):
+
+```ts
+await page.route('**/*', async (route) => {           // **/* matches every URL
+    console.log(route.request().method(), route.request().url());
+    await route.continue();                           // without this, the request hangs
+});
+```
+
+**Fake a server error** to check what the page shows (example, not in the project yet):
+
+```ts
+await page.route('**/api/orders', async (route) => {
+    await route.fulfill({ status: 500, json: { error: 'Internal error' } });
+});
+await page.goto('/orders');
+await expect(page.getByText('Something went wrong')).toBeVisible();
+```
+
+### Waiting for a call
+
+```ts
+let responsePromise = page.waitForResponse('**/api/orders');       // 1. start listening, no await
+await page.getByRole('button', { name: 'Place Order' }).click();   // 2. do the action
+let response = await responsePromise;                              // 3. get the response
+expect(response.status()).toBe(201);
+```
+
+| Method | Use it to |
+|---|---|
+| `page.route()` | Change or fake the call |
+| `page.waitForRequest()` | Check what was **sent** |
+| `page.waitForResponse()` | Check what **came back** |
+
+- Set up `page.route()` **before** the `goto()` or `click()` that sends the request.
+- These only see calls made by the page, not calls made with the `request` fixture.
+- A mocked test does not test the real API, so keep some tests that use it.
+
+> **Interview line:** "I use `page.route()` with `fulfill()` to mock responses, so I can test a 500 error or an empty list without depending on the backend."
+
+---
+
+## 18. TypeScript collections
 
 | Java | TypeScript | Keeps order? |
 |---|---|---|
@@ -481,9 +801,25 @@ for (const [key, value] of map) { console.log(key, value); }
 
 [ProductInfoPage.ts](src/pages/ProductInfoPage.ts) uses a `Map` to collect the product details.
 
+### Reading an array of objects
+
+An API often returns an array of objects. `{ }` is an object, so use a **dot**. `[ ]` is an array, so use an **index or a loop**.
+
+```ts
+for (let user of users) { console.log(user.name); }
+
+users[0].name;                                           // first one
+users.find(u => u.name.includes('Rahul'));               // first match, or undefined
+users.filter(u => u.status === 'active');                // all matches
+users.map(u => u.name);                                  // one value from each: ['Rahul', ...]
+```
+
+- `for...of` gives the **values**. `for...in` gives the **keys** (`"0"`, `"1"`), so use `for...of` for arrays.
+- `is not iterable` means you are looping over an object, not the array inside it, such as `body.artists`.
+
 ---
 
-## 16. Objects, references and scope
+## 19. Objects, references and scope
 
 ```ts
 let loginPage: LoginPage;             // variable declared, undefined for now
@@ -494,9 +830,22 @@ loginPage = new LoginPage(page);      // object created in the heap, reference s
 - A variable shared by several functions (like a file-level `let` used in `beforeEach` and tests) is kept in the heap too. This is a **closure**.
 - **Shadowing:** writing `let loginPage` again inside a test creates a new variable that hides the file-level one.
 
+### Shallow copy and deep copy
+
+| | Top level | Inner objects |
+|---|---|---|
+| `let b = a` | Shared (only the reference is copied) | Shared |
+| `let b = { ...a }` (shallow) | Copied | **Shared** |
+| `let b = structuredClone(a)` (deep) | Copied | Copied |
+
+```ts
+let newUserData = structuredClone(userData);            // userData from user.json stays unchanged
+newUserData.email = `rahul_${Date.now()}@open.com`;
+```
+
 ---
 
-## 17. JSON vs JavaScript object
+## 20. JSON vs JavaScript object
 
 JSON is **text** for storing or sending data. A JavaScript object is a **value in memory**.
 
@@ -516,9 +865,23 @@ text;                                              // '{"username":"test"}'
 
 > **Memory trick:** `parse` when reading, `stringify` when writing.
 
+- **Quoted keys do not make it JSON.** `{ "name": "Rahul" }` written in a `.ts` file is still a JavaScript object. It is JSON only as a string or in a `.json` file.
+- Keys with a hyphen need quotes: `{ "Content-Type": "application/json" }`.
+- A JSON file already contains JSON text, so reading it needs `parse`, not `stringify`.
+
+### Serialization and deserialization
+
+**Serialization** turns an object into text so it can be sent or saved. **Deserialization** turns the text back into an object.
+
+| Code | What happens |
+|---|---|
+| `JSON.parse(fs.readFileSync(...))` | Deserialization: file → object |
+| `data: userData` in a request | Serialization: Playwright does it |
+| `await response.json()` | Deserialization: response → object |
+
 ---
 
-## 18. Project files
+## 21. Project files
 
 | File | Purpose |
 |---|---|
@@ -531,7 +894,7 @@ text;                                              // '{"username":"test"}'
 
 ---
 
-## 19. Git basics
+## 22. Git basics
 
 ```bash
 git status                           # what changed
@@ -549,7 +912,7 @@ git push                             # send it to GitHub
 
 ---
 
-## 20. Errors I hit and how I fixed them
+## 23. Errors I hit and how I fixed them
 
 | Error | Cause | Fix |
 |---|---|---|
@@ -563,3 +926,19 @@ git push                             # send it to GitHub
 | `Unsupported token ";"` in a CSS selector | Typo in the selector | `ul.list-unstyled:nth-of-type(1)` |
 | `'rm' is not recognized` in an npm script | npm uses Command Prompt on Windows, which has no `rm` | Use the `rimraf` package |
 | `Permission denied (publickey)` on push | SSH link, but no SSH key on this PC | Use the HTTPS link |
+| An API test ran 3 times | It ran once for each project | Give each project its own `testDir` |
+| `reporting-labs.history.json` still shows as changed after adding it to `.gitignore` | Git was already tracking it | `git rm --cached reporting-labs.history.json`, then commit |
+
+---
+
+## 24. Still to learn
+
+- [ ] Change `expect(await ...)` to retrying assertions such as `toHaveText()` and `toHaveURL()`
+- [ ] Use `storageState` in the framework
+- [ ] Mock a response with `route.fulfill()`
+- [ ] One test that uses the API and the UI together
+- [ ] Negative API tests: missing token (401), invalid data (422)
+- [ ] Delete the users that API tests create
+- [ ] UI mode (`--ui`), `--debug` and the trace viewer
+- [ ] Tabs, iframes, alerts, file upload and download
+- [ ] GitHub Actions
