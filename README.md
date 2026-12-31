@@ -455,19 +455,43 @@ npx playwright test tests/api/users.api.group.spec.ts --project=api --grep "POST
 
 ### Tags, like in Cucumber
 
+Two ways to add a tag. Both work with `--grep`, but the `tag` option keeps the title clean:
+
 ```ts
-test('header test', { tag: '@smoke' }, async ({ homePage }) => { /* ... */ });
-test('images test', { tag: ['@regression', '@product'] }, async ({ homePage }) => { /* ... */ });
+test('update a user test', { tag: ['@sanity', '@api', '@smoke'] }, async ({ apiHelper }) => { /* ... */ });   // recommended
+test('@regression get a user test', async ({ apiHelper }) => { /* ... */ });                                 // in the title
 ```
+
+- One tag does not need an array: `{ tag: '@smoke' }`. The `@` is required.
+- A tag on a `describe` applies to every test inside: `test.describe('users API', { tag: '@api' }, () => { ... })`.
+
+**Run by tag:** `--grep` runs the matching tests, `--grep-invert` runs everything **except** them.
+
+| Command | Runs |
+|---|---|
+| `npx playwright test --grep "@smoke"` | Tests tagged `@smoke` |
+| `npx playwright test --grep-invert "@smoke"` | All tests **not** tagged `@smoke` |
+| `npx playwright test --grep "@api" --grep-invert "@sanity"` | `@api` tests that are not `@sanity` |
+| `npx playwright test --project=api --grep "@smoke"` | Smoke tests in the `api` project only |
+
+**Either tag (OR):** `|` means "or", so this runs tests tagged `@smoke` **or** `@regression`:
 
 ```bash
-npx playwright test --grep "@smoke"                          # one tag
-npx playwright test --grep "@smoke|@product"                 # either tag
-npx playwright test --grep "(?=.*@smoke)(?=.*@product)"      # both tags
-npx playwright test --grep-invert "@slow"                    # exclude a tag
+npx playwright test --grep "@smoke|@regression"
 ```
 
-> Always quote tags in PowerShell. Without quotes, `@smoke` is treated as a variable.
+**Both tags (AND):** each `(?=.*@tag)` means "this tag must be there", so this runs tests that have `@sanity` **and** `@api`, in any order:
+
+```bash
+npx playwright test --grep "(?=.*@sanity)(?=.*@api)"
+```
+
+- `-g` is the short form of `--grep`.
+- It is `--grep-invert`, with a single dash before `invert`.
+- Always quote tags in PowerShell. Without quotes, `@smoke` is treated as a variable.
+- Add `--list --reporter=list` to see which tests match without running them.
+
+> **Interview line:** "I tag tests as smoke, sanity or regression, run a group with `--grep`, and leave a group out with `--grep-invert`."
 
 ---
 

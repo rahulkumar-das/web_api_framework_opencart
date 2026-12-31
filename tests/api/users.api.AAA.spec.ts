@@ -1,4 +1,4 @@
-import { STATUS_CODES } from 'node:http';
+import { StatusCode } from '../../src/api/statusCodes';
 import { ENDPOINTS } from '../../src/api/endpoints';
 import { test, expect } from '../../src/fixtures/apifixtures';
 
@@ -19,13 +19,13 @@ async function createUser(apiHelper: any){
     }
 
    let response = await apiHelper.post(ENDPOINTS.GOREST.USERS, userData, AUTH_HEADER);
-           expect(response.status).toBe(STATUS_CODES.CREATED); //201- created
+           expect(response.status).toBe(StatusCode.CREATED); //201- created
            return response.body;
 
 
 }
 
-test('get a user with query params test', async({apiHelper}) =>{
+test('@smoke @api get a user with query params test', async({apiHelper}) =>{
 
     //building queryParams Record<string, string>
    let userQueryParams = {
@@ -35,7 +35,7 @@ test('get a user with query params test', async({apiHelper}) =>{
 
    //2.get the user
    let response = await apiHelper.get(ENDPOINTS.GOREST.USERS, AUTH_HEADER, userQueryParams); //use the above user id here and fetch it
-   expect(response.status).toBe(STATUS_CODES.OK);
+   expect(response.status).toBe(StatusCode.OK);
    console.log(response.body);
 })
 
@@ -43,14 +43,14 @@ test('get a user with query params test', async({apiHelper}) =>{
 //POST -- userid ---> GET /userid -- verify
 //AAA
 
-test('get a user test', async({apiHelper}) =>{
+test('@regression get a user test', async({apiHelper}) =>{
     
     //1.create a user
    let userBody = await createUser(apiHelper);
 
    //2.get the user
    let response = await apiHelper.get(`${ENDPOINTS.GOREST.USERS}/${userBody.id}`, AUTH_HEADER); //use the above user id here and fetch it
-   expect(response.status).toBe(STATUS_CODES.OK);
+   expect(response.status).toBe(StatusCode.OK);
    expect(response.body.id).toBe(userBody.id);
 
 })
@@ -59,7 +59,7 @@ test('get a user test', async({apiHelper}) =>{
 //POST -- userid -- update the user -- GET /userId -- verify
 
 
-test('update a user test', async({apiHelper}) =>{
+test('update a user test', {tag: ['@sanity', '@api', '@smoke']} ,async({apiHelper}) =>{
 
      let updatedUserData = {
             "name": "Rahul API",
@@ -73,14 +73,14 @@ test('update a user test', async({apiHelper}) =>{
 
    //2.update the user
    let putResponse = await apiHelper.put(`${ENDPOINTS.GOREST.USERS}/${userBody.id}`,updatedUserData, AUTH_HEADER );
-   expect(putResponse.status).toBe(STATUS_CODES.OK);
+   expect(putResponse.status).toBe(StatusCode.OK);
    expect(putResponse.body.name).toBe(updatedUserData.name);
    expect(putResponse.body.status).toBe(updatedUserData.status);
 
 
    //3. get the same user
    let getResponse = await apiHelper.get(`${ENDPOINTS.GOREST.USERS}/${userBody.id}`, AUTH_HEADER); //use the above user id here and fetch it
-   expect(getResponse.status).toBe(STATUS_CODES.OK);
+   expect(getResponse.status).toBe(StatusCode.OK);
    expect(getResponse.body.id).toBe(userBody.id);
 expect(getResponse.body.status).toBe(updatedUserData.status);
 
@@ -95,12 +95,12 @@ test('delete a user test', async({apiHelper}) =>{
 
    //2.delete the user
    let deleteResponse = await apiHelper.delete(`${ENDPOINTS.GOREST.USERS}/${userBody.id}`, AUTH_HEADER );
-   expect(deleteResponse.status).toBe(STATUS_CODES.NO_CONTENT);
+   expect(deleteResponse.status).toBe(StatusCode.NO_CONTENT);
 
 
    //3. get the same user
    let getResponse = await apiHelper.get(`${ENDPOINTS.GOREST.USERS}/${userBody.id}`, AUTH_HEADER); //use the above user id here and fetch it
-   expect(getResponse.status).toBe(STATUS_CODES.NOT_FOUND);
+   expect(getResponse.status).toBe(StatusCode.NOT_FOUND);
    expect(getResponse.body.message).toBe('Resource not found');
 
 });
