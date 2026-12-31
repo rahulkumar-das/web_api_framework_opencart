@@ -1,13 +1,14 @@
 import { test, expect } from '../../src/fixtures/pagefixtures';
 
-test.beforeEach(async ({loginPage})=>{
+test.beforeEach(async ({loginPage, page})=>{
   
     await loginPage.goToLoginPage();
     await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
+    await expect(page).toHaveTitle('My Account');  
 });
 
-test('home page title test', async({homePage})=>{
-    expect(await homePage.getHomePageTitle()).toBe('My Account');
+test('home page title test', async({basePage})=>{
+    expect(await basePage.getPageTitle()).toBe('My Account');
 });
 
 test('logout link exist test', async({homePage})=>{
@@ -28,3 +29,18 @@ test('home page headers exist test', async({homePage})=>{
     ]);
 
 });
+
+
+//common test cases:
+test('logo exists on the home page', async ({basePage}) =>{
+
+    expect(await basePage.isLogoVisible()).toBeTruthy(); //toBeVisible is a better approach that can be implement
+
+})
+
+test('footer count should be 16 on the home page', async ({basePage}) =>{
+
+
+    expect(await basePage.getPageFootersCount()).toBe(16); //not a good way
+    
+})

@@ -31,11 +31,11 @@ export class LoginPage extends BasePage {
         await this.page.goto('opencart/index.php?route=account/login'); //baseURL is set from playwright.config.ts
     }
 
-    async getLoginPageTitle(): Promise<string>{
-       let title= await this.page.title();
-       console.log(`Login Page title is: ${title}`);
-       return title;
-    }
+    // async getLoginPageTitle(): Promise<string>{
+    //    let title= await this.page.title();
+    //    console.log(`Login Page title is: ${title}`);
+    //    return title;
+    // }
 
     async isForgottenPwdLinkExist(): Promise<boolean> {
         return await this.forgottenPassword.isVisible();

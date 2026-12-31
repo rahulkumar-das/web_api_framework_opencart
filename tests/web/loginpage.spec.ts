@@ -16,7 +16,7 @@ test.beforeEach(async({page}) => {
 //all assertions here
 test.skip('login page title test', async()=>{
  
-    let actualTitle = await loginPage.getLoginPageTitle();
+    let actualTitle = await loginPage.getPageTitle();
     expect(actualTitle).toBe('Account Login');
 
 });
@@ -30,7 +30,7 @@ test.skip('forgotten pwd link exist test', async()=>{
 test.skip('user is able to login with valid credentials test', async()=>{
 
     await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
-    expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
+    expect.soft(await homePage.getPageTitle()).toBe('My Account');
     expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
 
 });

@@ -1,12 +1,76 @@
-import { Locator, Page } from '@playwright/test'
+import { Locator, Page, test } from "@playwright/test";
 
 export class BasePage {
 
-   protected readonly page: Page; //only child class can access this variable
+    protected readonly page: Page;
 
-   constructor(page: Page) {
+    //common locators across all pages:
+    protected readonly logo: Locator;
+    protected readonly searchBox: Locator;
+    protected readonly searchIcon: Locator;
+    protected readonly footerLinks: Locator;
+    protected readonly currency: Locator;
+    protected readonly cartButton: Locator;
 
-        this.page = page; //this.local = global is the syntax
-   }
-    
+    constructor(page: Page) {
+        this.page = page;
+        this.logo = page.getByAltText('naveenopencart');
+        this.searchBox = page.getByPlaceholder('Search');
+        this.searchIcon = page.locator('div#search button');
+        this.currency = page.locator('#form-currency');
+        this.footerLinks = page.locator('footer a');
+        this.cartButton = page.locator('div#cart button');
+    }
+
+    //common locators/functionalities/actions across all pages:
+    async isLogoVisible(): Promise<boolean> {
+        return this.logo.isVisible();
+    }
+
+    async isSearchBoxVisible(): Promise<boolean> {
+        return await this.searchBox.isVisible();
+    }
+
+    async isCurrencyBoxVisible(): Promise<boolean> {
+        return await this.currency.isVisible();
+    }
+
+    async isCartButtonVisible(): Promise<boolean> {
+        return await this.cartButton.isVisible();
+    }
+
+    async getPageFootersCount(): Promise<number> {
+        return await this.footerLinks.count();
+    }
+
+    async getPageFooters(): Promise<string[]> {
+        return await this.footerLinks.allInnerTexts();
+    }
+
+    //page level generic methods:
+    async getPageTitle(): Promise<string> {
+        return await this.page.title();
+    }
+
+    getCurrentURL(): string {
+        return this.page.url();
+    }
+
+    // async takeScreenshot(name: string) {
+    //     const screenshot = await this.page.screenshot({
+    //         fullPage: true,
+    //         //path: `reports/screenshot/${name}.png`
+    //     });
+    //     await test.info().attach(name, { body: screenshot, contentType: 'image/png' });
+    // }
+
+
+    async takeScreenshot(name: string) {
+        let screenshot = await this.page.screenshot({
+            fullPage: true,
+            path: `reports/screenshot/${name}.png`
+        });
+        await test.info().attach(name, { body: screenshot, contentType: 'image/png' });
+    }
+
 }

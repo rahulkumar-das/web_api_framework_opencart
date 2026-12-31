@@ -11,7 +11,7 @@ test.beforeEach(async ({ loginPage }) => {
 
 test('login page title test', async ({ loginPage }) => {
 
-    let actualTitle = await loginPage.getLoginPageTitle();
+    let actualTitle = await loginPage.getPageTitle();
     expect(actualTitle).toBe('Account Login');
 
 });
@@ -33,7 +33,7 @@ test('user is able to login with valid credentials test', async ({ loginPage, ho
     await allure.description("Verify user can login with valid credentials");
 
     await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
-    expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
+    expect.soft(await homePage.getPageTitle()).toBe('My Account');
     expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
 
 });
@@ -89,4 +89,17 @@ test('login to app with invalid credentials with fixture data', async ({ loginPa
         expect(await loginPage.isInvalidLoginErrorDisplayed()).toBeTruthy();
     }
 
+})
+
+//common test cases:
+test('logo exists on the login page', async ({basePage}) =>{
+
+    expect(await basePage.isLogoVisible()).toBeTruthy(); //toBeVisible is a better approach that can be implement
+
+})
+
+test('footer count should be 16 on the login page', async ({basePage}) =>{
+
+    expect(await basePage.getPageFootersCount()).toBe(16); //not a good way
+    
 })
