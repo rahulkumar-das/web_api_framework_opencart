@@ -501,7 +501,7 @@ A **worker** is a separate process with its own browser. It runs one test at a t
 
 | Setting | What it does |
 |---|---|
-| `fullyParallel: true` | Tests in the **same file** can also run in parallel. Without it, only different files do |
+| `fullyParallel` | Whether tests in the **same file** can also run in parallel |
 | `workers` | The maximum number of tests running at once |
 | `testDir` in each project | Which folder that project runs. Without it, every project runs every test |
 
@@ -510,7 +510,15 @@ npx playwright test --workers=8      # change it for one run
 npx playwright test --workers=1      # one at a time, useful for debugging
 ```
 
-**Default:** half the logical CPU cores, so 12 cores gives 6 workers. This config uses 1 worker on CI.
+### How many workers?
+
+```ts
+workers: process.env.CI ? 1 : undefined,    // CI: 1 worker. My PC: Playwright's default
+```
+
+- **`undefined` means the default: half the logical CPU cores.** 12 cores gives 6 workers.
+- That is the maximum. Running only 2 tests starts only 2 workers.
+- It can also be a number (`4`) or a percentage of the logical cores (`'75%'`). `--workers` in the terminal overrides the config.
 
 **Why not one worker per core?**
 - Each worker is Node.js plus a whole browser, and the browser has several processes of its own.
@@ -518,6 +526,16 @@ npx playwright test --workers=1      # one at a time, useful for debugging
 - Logical cores are not all full cores: one physical core can count as two.
 
 Half is a safe default, not a rule. Time a run with 6 and 8 workers, and keep the higher number only if it is clearly faster and no test becomes flaky.
+
+### What `fullyParallel` changes
+
+| Setting | Tests in the same file | Different files |
+|---|---|---|
+| `fullyParallel: true` | In parallel | In parallel |
+| `fullyParallel: false` (default) | One after another | **Still in parallel** |
+| `workers: 1` | One after another | One after another |
+
+So `fullyParallel: false` does not turn off parallel running completely. To run everything one at a time, use `workers: 1`.
 
 **Workers vs sharding:** workers run tests in parallel on one machine. Sharding (`--shard=1/3`) splits the tests across several machines.
 
