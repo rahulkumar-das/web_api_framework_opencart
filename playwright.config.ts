@@ -12,6 +12,19 @@ dotenv.config({path: `config/.env.${ENV}`}) // this line says that pick the valu
 
 //$env:ENV='qa'; npx playwright test
 
+//to maximize the window - ONLY FOR CHROMIUM BASED BROWSERS
+const maximized = {
+  viewport: null,
+  deviceScaleFactor: undefined,
+  launchOptions: {args: ['--start-maximized']}
+};
+
+//size for the Firefox and Webkit:
+const fullHD = {
+  width: 1920,
+  height: 1080
+};
+
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -73,22 +86,22 @@ export default defineConfig({
     {
       name: 'chromium',
       testDir: './tests/web',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], ...maximized },
     },
 
     // {
     //   name: 'firefox',
     //   testDir: './tests/web',
-    //   use: { ...devices['Desktop Firefox'] },
+    //   use: { ...devices['Desktop Firefox'], viewport: fullHD },
     // },
 
     // {
     //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
+    //   use: { ...devices['Desktop Safari'], viewport: fullHD },
     // },
 
     /* Test against mobile viewports. */
-    // {
+    //  {
     //   name: 'Mobile Chrome',
     //   use: { ...devices['Pixel 5'] },
     // },
@@ -100,11 +113,11 @@ export default defineConfig({
     /* Test against branded browsers. */
     // {
     //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
+    //   use: { ...devices['Desktop Edge'], channel: 'msedge', ...maximized },
     // },
     // {
     //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+    //   use: { ...devices['Desktop Chrome'], channel: 'chrome', ...maximized },
     // },
   ],
 

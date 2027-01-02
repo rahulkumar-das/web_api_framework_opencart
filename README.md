@@ -18,18 +18,19 @@ A Playwright + TypeScript test framework for the [OpenCart demo site](https://na
 10. [Assertions](#10-assertions)
 11. [Grouping: describe and tags](#11-grouping-describe-and-tags)
 12. [Parallel tests and workers](#12-parallel-tests-and-workers)
-13. [Reports](#13-reports)
-14. [localStorage vs storageState](#14-localstorage-vs-storagestate)
-15. [API testing](#15-api-testing)
-16. [Schema validation with ajv](#16-schema-validation-with-ajv)
-17. [Network interception and mocking](#17-network-interception-and-mocking)
-18. [TypeScript collections](#18-typescript-collections)
-19. [Objects, references and scope](#19-objects-references-and-scope)
-20. [JSON vs JavaScript object](#20-json-vs-javascript-object)
-21. [Project files](#21-project-files)
-22. [Git basics](#22-git-basics)
-23. [Errors I hit and how I fixed them](#23-errors-i-hit-and-how-i-fixed-them)
-24. [Still to learn](#24-still-to-learn)
+13. [Multi-device testing](#13-multi-device-testing)
+14. [Reports](#14-reports)
+15. [localStorage vs storageState](#15-localstorage-vs-storagestate)
+16. [API testing](#16-api-testing)
+17. [Schema validation with ajv](#17-schema-validation-with-ajv)
+18. [Network interception and mocking](#18-network-interception-and-mocking)
+19. [TypeScript collections](#19-typescript-collections)
+20. [Objects, references and scope](#20-objects-references-and-scope)
+21. [JSON vs JavaScript object](#21-json-vs-javascript-object)
+22. [Project files](#22-project-files)
+23. [Git basics](#23-git-basics)
+24. [Errors I hit and how I fixed them](#24-errors-i-hit-and-how-i-fixed-them)
+25. [Still to learn](#25-still-to-learn)
 
 ---
 
@@ -415,7 +416,7 @@ expect(await locator.isVisible()).toBe(true);   // checks once, right now
 await expect(locator).toBeVisible();            // keeps checking for up to 5 seconds
 ```
 
-> The specs here still use the first style (`expect(await ...)`). See [Still to learn](#24-still-to-learn).
+> The specs here still use the first style (`expect(await ...)`). See [Still to learn](#25-still-to-learn).
 
 > **Interview line:** "Assertions on a locator retry automatically. Assertions on a plain value check once, so I prefer locator assertions for anything on the page."
 
@@ -543,7 +544,69 @@ So `fullyParallel: false` does not turn off parallel running completely. To run 
 
 ---
 
-## 13. Reports
+## 13. Multi-device testing
+
+Run the same tests on different screen sizes by adding one project per device in `playwright.config.ts`.
+
+### Way 1: a built-in device (recommended)
+
+```ts
+projects: [
+    { name: 'chromium', testDir: './tests/web', use: { ...devices['Desktop Chrome'] } },
+    { name: 'Mobile Chrome', testDir: './tests/web', use: { ...devices['Pixel 5'] } },
+    { name: 'Mobile Safari', testDir: './tests/web', use: { ...devices['iPhone 13'] } },
+    { name: 'Tablet', testDir: './tests/web', use: { ...devices['iPad Mini'] } },
+]
+```
+
+| Device | Viewport | Browser engine |
+|---|---|---|
+| `Desktop Chrome` | 1280 × 720 | Chromium |
+| `Pixel 5` | 393 × 727 | Chromium |
+| `iPhone 13` | 390 × 664 | WebKit |
+| `iPad Mini` | 768 × 1024 | WebKit |
+
+### Way 2: your own viewport
+
+```ts
+{
+    name: 'Custom mobile',
+    testDir: './tests/web',
+    use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 400, height: 915 },   // after the spread, so it replaces the default size
+        isMobile: true,
+        hasTouch: true,
+    },
+}
+```
+
+For one file or `describe` only: `test.use({ viewport: { width: 400, height: 915 } })`.
+
+### Viewport only, or a full device?
+
+| | `viewport` only | `devices['Pixel 5']` |
+|---|---|---|
+| Screen size | Yes | Yes |
+| Mobile user agent (the site sees a phone) | No | Yes |
+| Touch, and mobile page layout (`isMobile`) | No | Yes |
+
+A viewport on its own is enough to check a responsive layout. Use a device when the site treats phones differently.
+
+```bash
+npx playwright test --project="Mobile Chrome"     # quotes are needed because of the space
+```
+
+- Give each device project its own `testDir`, or it runs the API tests too.
+- On small screens, links may move into a menu, so a test may need to open the menu first.
+- `isMobile` does not work in Firefox.
+- This is **emulation**, not a real phone. For real devices, use a cloud service such as BrowserStack, or Appium for native apps.
+
+> **Interview line:** "I add a project for each device using Playwright's built-in `devices` list, so the same tests run on desktop, phone and tablet. It is emulation, so I use real devices for final checks."
+
+---
+
+## 14. Reports
 
 | Report | Where | How to open it |
 |---|---|---|
@@ -587,7 +650,7 @@ meta({ priority: 'P0', owner: 'name', feature: 'login' });   // inside the test
 
 ---
 
-## 14. localStorage vs storageState
+## 15. localStorage vs storageState
 
 - **`localStorage`** is a place **in the browser** where a website keeps key-value data.
 - **`storageState`** is **Playwright's copy** of the browser's cookies and `localStorage`, saved so other tests can start logged in.
@@ -654,7 +717,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 
 ---
 
-## 15. API testing
+## 16. API testing
 
 API tests use the `request` fixture, so no browser is needed.
 
@@ -734,7 +797,7 @@ Tokens expire, so create a new one for each run. An OAuth login done **in the br
 
 ---
 
-## 16. Schema validation with ajv
+## 17. Schema validation with ajv
 
 Checks the **structure and data types** of a response, not just a few values. ajv is a separate package: `npm install ajv`.
 
@@ -770,7 +833,7 @@ expect(isValid).toBeTruthy();
 
 ---
 
-## 17. Network interception and mocking
+## 18. Network interception and mocking
 
 `page.route()` catches a request **the page** is about to send. Then choose what happens to it:
 
@@ -822,7 +885,7 @@ expect(response.status()).toBe(201);
 
 ---
 
-## 18. TypeScript collections
+## 19. TypeScript collections
 
 | Java | TypeScript | Keeps order? |
 |---|---|---|
@@ -861,7 +924,7 @@ users.map(u => u.name);                                  // one value from each:
 
 ---
 
-## 19. Objects, references and scope
+## 20. Objects, references and scope
 
 ```ts
 let loginPage: LoginPage;             // variable declared, undefined for now
@@ -887,7 +950,7 @@ newUserData.email = `rahul_${Date.now()}@open.com`;
 
 ---
 
-## 20. JSON vs JavaScript object
+## 21. JSON vs JavaScript object
 
 JSON is **text** for storing or sending data. A JavaScript object is a **value in memory**.
 
@@ -923,7 +986,7 @@ text;                                              // '{"username":"test"}'
 
 ---
 
-## 21. Project files
+## 22. Project files
 
 | File | Purpose |
 |---|---|
@@ -936,7 +999,7 @@ text;                                              // '{"username":"test"}'
 
 ---
 
-## 22. Git basics
+## 23. Git basics
 
 ```bash
 git status                           # what changed
@@ -954,7 +1017,7 @@ git push                             # send it to GitHub
 
 ---
 
-## 23. Errors I hit and how I fixed them
+## 24. Errors I hit and how I fixed them
 
 | Error | Cause | Fix |
 |---|---|---|
@@ -973,7 +1036,7 @@ git push                             # send it to GitHub
 
 ---
 
-## 24. Still to learn
+## 25. Still to learn
 
 - [ ] Change `expect(await ...)` to retrying assertions such as `toHaveText()` and `toHaveURL()`
 - [ ] Use `storageState` in the framework
