@@ -70,7 +70,10 @@ export class BasePage {
             fullPage: true,
             path: `reports/screenshot/${name}.png`
         });
-        await test.info().attach(name, { body: screenshot, contentType: 'image/png' });
+        await test.info().attach(name, { 
+            body: screenshot, 
+            contentType: 'image/png'
+         });
     }
 
 }

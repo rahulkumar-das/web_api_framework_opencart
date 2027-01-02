@@ -85,6 +85,12 @@ test('get a user response schema test', async({apiHelper}) =>{
 
     if(!isSchemaValid) {
         console.log('Schema errors: ', validate.errors);
+
+        //to put some logs in reports - use await test.info()
+        await test.info().attach('Schema Errors', {
+            body: JSON.stringify(validate.errors, null, 2),
+            contentType: 'application/json'
+        })
     }
 
     expect(isSchemaValid).toBeTruthy();

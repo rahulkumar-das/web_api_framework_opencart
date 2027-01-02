@@ -648,6 +648,64 @@ meta({ priority: 'P0', owner: 'name', feature: 'login' });   // inside the test
 - Run the tests at least twice to see trends and flaky tests.
 - Listing tests with `--list` also runs the reporters and can overwrite the last report. Add `--reporter=line` to avoid that.
 
+### Taking a screenshot whenever I want
+
+The config takes screenshots automatically (`screenshot: 'on'` or `'only-on-failure'`). To capture a **specific moment**, use `page.screenshot()`. [BasePage.ts](src/pages/BasePage.ts) has a method for it, so every page object can use it:
+
+```ts
+async takeScreenshot(name: string) {
+    let screenshot = await this.page.screenshot({
+        fullPage: true,                                // the whole page, not just the visible part
+        path: `reports/screenshot/${name}.png`         // save it as a file
+    });
+    await test.info().attach(name, { body: screenshot, contentType: 'image/png' });   // show it in the report
+}
+```
+
+```ts
+await homePage.doSearch('macbook');
+await homePage.takeScreenshot('search-results');       // in the test
+```
+
+| Part | What it does |
+|---|---|
+| `page.screenshot()` | Takes the picture and returns it as a `Buffer` (image data) |
+| `path` | Also saves it to a file. The folder is created if needed. Leave it out if the report is enough |
+| `test.info().attach()` | Adds it to the test in the report. Works only while a test is running |
+
+- To capture one element: `await locator.screenshot({ path: 'cart.png' })`.
+- Use a different name each time, because the same name **overwrites** the file. This also happens when two browsers run the same test, so add `test.info().project.name` to the file name.
+- `page.screenshot()` only takes a picture. `await expect(page).toHaveScreenshot()` **compares** the page with a saved picture.
+
+> **Interview line:** "Failures are captured automatically from the config. For a specific step I call a `takeScreenshot()` method in BasePage, which saves the image and attaches it to the report."
+
+### Adding logs or data to the report
+
+`console.log` is easy to miss in a long run. `test.info().attach()` puts the data inside that test in the report. Used in [users.api.schema.spec.ts](tests/api/users.api.schema.spec.ts) to show why a schema check failed:
+
+```ts
+if (!isSchemaValid) {
+    await test.info().attach('Schema Errors', {              // the name shown in the report
+        body: JSON.stringify(validate.errors, null, 2),      // must be text or a Buffer, not an object
+        contentType: 'application/json'
+    });
+}
+expect(isSchemaValid).toBeTruthy();                          // attach first, then assert
+```
+
+| To attach | `body` | `contentType` |
+|---|---|---|
+| An object, such as an API response | `JSON.stringify(obj, null, 2)` | `'application/json'` |
+| A message | `'some text'` | `'text/plain'` |
+| A screenshot | `await page.screenshot()` | `'image/png'` |
+| A file on disk | Use `path: 'file.pdf'` instead of `body` | Worked out from the file name |
+
+- **Attach before the `expect`.** A failed `expect` stops the test, so nothing after it runs.
+- Do not forget the `await`.
+- Never attach tokens or passwords, because anyone who opens the report can read them.
+
+> **Interview line:** "I attach API responses and schema errors to the report with `test.info().attach()`, so a failure can be understood without running the test again."
+
 ---
 
 ## 15. localStorage vs storageState

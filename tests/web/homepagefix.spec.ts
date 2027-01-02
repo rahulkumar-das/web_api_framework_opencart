@@ -3,8 +3,10 @@ import { test, expect } from '../../src/fixtures/pagefixtures';
 test.beforeEach(async ({loginPage, page})=>{
   
     await loginPage.goToLoginPage();
+    await loginPage.takeScreenshot(`loginPage_${Date.now()}`)
     await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
     await expect(page).toHaveTitle('My Account');  
+      await loginPage.takeScreenshot(`homePage_${Date.now()}`)
 });
 
 test('home page title test', async({basePage})=>{
